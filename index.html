@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="effectsCanvas" aria-hidden="true"></canvas>
 
   <!-- Arka plan videosu -->
   <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
@@ -16,8 +17,13 @@
 
   <!-- Müzik kontrolü: ekranın sol üstünde -->
   <div class="music-player">
-    <span class="music-label">♫ MUSIC</span>
-    <audio controls preload="none">
+    <div class="music-heading">
+      <span class="music-label">♫ MUSIC</span>
+      <span class="equalizer" id="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+    <audio id="siteAudio" controls preload="none">
       <source src="assets/music.mp3.mp3" type="audio/mpeg">
       Tarayıcın ses oynatmayı desteklemiyor.
     </audio>
@@ -38,6 +44,15 @@
       <label for="bioInput">Biyografi</label>
       <textarea id="bioInput" placeholder="Kendinden bahset..."></textarea>
 
+      <h3 class="gallery-settings-title">GALERİ FOTOĞRAFLARI</h3>
+      <p class="gallery-help">Fotoğraf seç; galeride otomatik görünsün. Seçimler bu tarayıcıda saklanır.</p>
+      <label for="galleryUpload1">1. Fotoğraf</label>
+      <input class="gallery-file" type="file" id="galleryUpload1" accept="image/*">
+      <label for="galleryUpload2">2. Fotoğraf</label>
+      <input class="gallery-file" type="file" id="galleryUpload2" accept="image/*">
+      <label for="galleryUpload3">3. Fotoğraf</label>
+      <input class="gallery-file" type="file" id="galleryUpload3" accept="image/*">
+
       <button type="button" id="saveSettings">Kaydet</button>
     </div>
   </details>
@@ -52,6 +67,12 @@
 
     <h1>arasience</h1>
     <p class="welcome">Çöplüğüme hoşgeldin ✦</p>
+    <p class="typing-line"><span id="typingText">lost in my own world</span><span class="typing-cursor">|</span></p>
+    <div class="live-clock">
+      <span id="liveTime">--:--:--</span>
+      <span class="clock-separator">•</span>
+      <span id="liveDate">--.--.----</span>
+    </div>
     <p id="bioText" class="bio">Just a soul lost in my own world.</p>
 
     <div class="social-links">
@@ -68,6 +89,15 @@
         </svg>
       </a>
     </div>
+
+    <section class="gallery" aria-label="Fotoğraf galerisi">
+      <h2>MY GALLERY</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-placeholder">＋</div>
+        <div class="gallery-placeholder">＋</div>
+        <div class="gallery-placeholder">＋</div>
+      </div>
+    </section>
 
     <div class="views">
       <span aria-hidden="true">◉</span>
@@ -113,6 +143,186 @@
         localStorage.setItem('arasienceBlur', blur.value);
         saveButton.textContent = 'Kaydedildi ✓';
       });
+
+      // Canlı saat ve tarih
+      const timeEl = document.getElementById('liveTime');
+      const dateEl = document.getElementById('liveDate');
+      function updateClock() {
+        const now = new Date();
+        timeEl.textContent = now.toLocaleTimeString('tr-TR');
+        dateEl.textContent = now.toLocaleDateString('tr-TR', {
+          day: '2-digit', month: '2-digit', year: 'numeric'
+        });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Yazı yazma efekti
+      const typingEl = document.getElementById('typingText');
+      const phrases = ['lost in my own world', 'just vibes', 'welcome to my space'];
+      let phraseIndex = 0, charIndex = 0, deleting = false;
+      function typeLoop() {
+        const phrase = phrases[phraseIndex];
+        typingEl.textContent = phrase.slice(0, charIndex);
+        if (!deleting && charIndex < phrase.length) {
+          charIndex++;
+          setTimeout(typeLoop, 95);
+        } else if (!deleting) {
+          deleting = true;
+          setTimeout(typeLoop, 1150);
+        } else if (charIndex > 0) {
+          charIndex--;
+          setTimeout(typeLoop, 45);
+        } else {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typeLoop, 350);
+        }
+      }
+      typeLoop();
+
+      // Müzik çalarken eşitleyici animasyonu
+      const audio = document.getElementById('siteAudio');
+      const equalizer = document.getElementById('equalizer');
+      audio.addEventListener('play', () => equalizer.classList.add('playing'));
+      audio.addEventListener('pause', () => equalizer.classList.remove('playing'));
+      audio.addEventListener('ended', () => equalizer.classList.remove('playing'));
+
+      // Ayarlardan seçilen galeri fotoğraflarını bu tarayıcıda sakla.
+      const galleryGrid = document.getElementById('galleryGrid');
+      const galleryInputs = [
+        document.getElementById('galleryUpload1'),
+        document.getElementById('galleryUpload2'),
+        document.getElementById('galleryUpload3')
+      ];
+      const galleryStorageKey = 'arasienceGalleryImages';
+
+      function showGallery(images) {
+        galleryGrid.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          if (images[i]) {
+            const img = document.createElement('img');
+            img.src = images[i];
+            img.alt = `Galeri fotoğrafı ${i + 1}`;
+            galleryGrid.appendChild(img);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'gallery-placeholder';
+            empty.textContent = '＋';
+            galleryGrid.appendChild(empty);
+          }
+        }
+      }
+
+      function loadGallery() {
+        try {
+          return JSON.parse(localStorage.getItem(galleryStorageKey) || '[null,null,null]');
+        } catch {
+          return [null, null, null];
+        }
+      }
+
+      let galleryImages = loadGallery();
+      showGallery(galleryImages);
+
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Lütfen bir resim dosyası seç.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const image = new Image();
+            image.onload = () => {
+              const maxSide = 700;
+              const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(image.width * scale);
+              canvas.height = Math.round(image.height * scale);
+              const context = canvas.getContext('2d');
+              context.drawImage(image, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            image.onerror = reject;
+            image.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      galleryInputs.forEach((input, index) => {
+        input.addEventListener('change', async () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          try {
+            galleryImages[index] = await compressImage(file);
+            localStorage.setItem(galleryStorageKey, JSON.stringify(galleryImages));
+            showGallery(galleryImages);
+          } catch (error) {
+            alert('Fotoğraf eklenemedi. Başka bir fotoğraf deneyebilirsin.');
+          }
+        });
+      });
+
+      // Kar yağışı ve dokunma/fare parıltıları
+      const canvas = document.getElementById('effectsCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, flakes = [], sparkles = [];
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth * devicePixelRatio;
+        height = canvas.height = window.innerHeight * devicePixelRatio;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      }
+      function makeFlake(initial = false) {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: initial ? Math.random() * window.innerHeight : -8,
+          r: Math.random() * 1.8 + 0.7,
+          speed: Math.random() * 0.8 + 0.35,
+          drift: (Math.random() - 0.5) * 0.45,
+          alpha: Math.random() * 0.55 + 0.25
+        };
+      }
+      resizeCanvas();
+      for (let i = 0; i < 48; i++) flakes.push(makeFlake(true));
+      window.addEventListener('resize', resizeCanvas);
+      canvas.style.pointerEvents = 'none';
+      window.addEventListener('pointerdown', (event) => {
+        for (let i = 0; i < 7; i++) {
+          sparkles.push({
+            x: event.clientX, y: event.clientY,
+            vx: (Math.random() - 0.5) * 2.8,
+            vy: (Math.random() - 0.5) * 2.8,
+            life: 1, size: Math.random() * 2.4 + 1
+          });
+        }
+      });
+      function drawEffects() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        flakes.forEach((f, index) => {
+          f.y += f.speed;
+          f.x += f.drift + Math.sin(f.y * 0.012) * 0.22;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (f.y > window.innerHeight + 8) flakes[index] = makeFlake();
+        });
+        sparkles = sparkles.filter(s => s.life > 0);
+        sparkles.forEach(s => {
+          s.x += s.vx; s.y += s.vy; s.life -= 0.025;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(226,210,255,${s.life})`;
+          ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(drawEffects);
+      }
+      drawEffects();
 
       // Basit sayaç: bu tarayıcıda tutulur, tüm ziyaretçilerin ortak sayacı değildir.
       let count = Number(localStorage.getItem('arasienceViews') || 0);
