@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>ARASIENCE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Arka plan videosu -->
+  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="assets/background.mp4.MP4" type="video/mp4">
+  </video>
+
+  <!-- Müzik kontrolü: ekranın sol üstünde -->
+  <div class="music-player">
+    <span class="music-label">♫ MUSIC</span>
+    <audio controls preload="none">
+      <source src="assets/music.mp3.mp3" type="audio/mpeg">
+      Tarayıcın ses oynatmayı desteklemiyor.
+    </audio>
+  </div>
+
+  <!-- Ayarlar: ekranın sağ üstünde -->
+  <details class="customize">
+    <summary aria-label="Ayarları aç" title="Ayarlar">⚙</summary>
+    <div class="settings-panel">
+      <h2>ARASIENCE SETTINGS</h2>
+
+      <label for="opacity">Profil şeffaflığı</label>
+      <input type="range" id="opacity" min="0" max="90" value="28">
+
+      <label for="blur">Arka plan bulanıklığı</label>
+      <input type="range" id="blur" min="0" max="25" value="10">
+
+      <label for="bioInput">Biyografi</label>
+      <textarea id="bioInput" placeholder="Kendinden bahset..."></textarea>
+
+      <button type="button" id="saveSettings">Kaydet</button>
+    </div>
+  </details>
+
+  <!-- Profil -->
+  <main class="profile">
+    <img
+      src="assets/profil.jpg.JPG"
+      class="avatar"
+      alt="ARASIENCE profil fotoğrafı"
+    >
+
+    <h1>arasience</h1>
+    <p class="welcome">Çöplüğüme hoşgeldin ✦</p>
+    <p id="bioText" class="bio">Just a soul lost in my own world.</p>
+
+    <div class="social-links">
+      <a
+        class="discord-link"
+        href="https://discord.com/users/1385169997848121446"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Discord profilimi aç"
+        title="Discord"
+      >
+        <svg viewBox="0 0 127.14 96.36" role="img" aria-hidden="true">
+          <path fill="currentColor" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.89 97.68 97.68 0 0 0-29.1 0A72.37 72.37 0 0 0 45.65 0a105.89 105.89 0 0 0-26.25 8.09C2.78 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.2 16.15 77.7 77.7 0 0 0 6.9-11.17 68.42 68.42 0 0 1-10.86-5.18c.91-.67 1.8-1.36 2.66-2.03a75.76 75.76 0 0 0 64.3 0c.87.72 1.76 1.41 2.66 2.03a68.2 68.2 0 0 1-10.88 5.19 77.1 77.1 0 0 0 6.9 11.16 105.25 105.25 0 0 0 32.22-16.14c2.64-27.38-4.52-51.1-18.94-72.15ZM42.1 65.65c-6.28 0-11.46-5.72-11.46-12.75S35.7 40.15 42.1 40.15s11.57 5.78 11.46 12.75c-.1 7.03-5.05 12.75-11.46 12.75Zm42.94 0c-6.28 0-11.46-5.72-11.46-12.75s5.05-12.75 11.46-12.75 11.57 5.78 11.46 12.75c-.1 7.03-5.05 12.75-11.46 12.75Z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="views">
+      <span aria-hidden="true">◉</span>
+      Görüntülenme: <strong id="viewCount">0</strong>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const profile = document.querySelector('.profile');
+      const opacity = document.getElementById('opacity');
+      const blur = document.getElementById('blur');
+      const bioInput = document.getElementById('bioInput');
+      const bioText = document.getElementById('bioText');
+      const saveButton = document.getElementById('saveSettings');
+      const viewCount = document.getElementById('viewCount');
+
+      const savedOpacity = localStorage.getItem('arasienceOpacity') || '28';
+      const savedBlur = localStorage.getItem('arasienceBlur') || '10';
+      const savedBio = localStorage.getItem('arasienceBio') || 'Just a soul lost in my own world.';
+
+      function applyAppearance() {
+        profile.style.backgroundColor =
+          `rgba(15, 12, 24, ${Number(opacity.value) / 100})`;
+        profile.style.backdropFilter = `blur(${blur.value}px)`;
+        profile.style.webkitBackdropFilter = `blur(${blur.value}px)`;
+      }
+
+      opacity.value = savedOpacity;
+      blur.value = savedBlur;
+      bioInput.value = savedBio;
+      bioText.textContent = savedBio;
+      applyAppearance();
+
+      opacity.addEventListener('input', applyAppearance);
+      blur.addEventListener('input', applyAppearance);
+
+      saveButton.addEventListener('click', () => {
+        const bio = bioInput.value.trim();
+        bioText.textContent = bio;
+        localStorage.setItem('arasienceBio', bio);
+        localStorage.setItem('arasienceOpacity', opacity.value);
+        localStorage.setItem('arasienceBlur', blur.value);
+        saveButton.textContent = 'Kaydedildi ✓';
+      });
+
+      // Basit sayaç: bu tarayıcıda tutulur, tüm ziyaretçilerin ortak sayacı değildir.
+      let count = Number(localStorage.getItem('arasienceViews') || 0);
+      if (!sessionStorage.getItem('arasienceCountedThisTab')) {
+        count += 1;
+        localStorage.setItem('arasienceViews', String(count));
+        sessionStorage.setItem('arasienceCountedThisTab', 'yes');
+      }
+      viewCount.textContent = count.toLocaleString('tr-TR');
+    })();
+  </script>
+
+</body>
+</html>
