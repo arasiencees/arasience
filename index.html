@@ -242,11 +242,21 @@
       }
       drawEffects();
 
-      // Sayaç: bu tarayıcıda her sayfa açılışında 1 artar.
-      let count = Number(localStorage.getItem('arasienceViews') || 0);
-      count += 1;
-      localStorage.setItem('arasienceViews', String(count));
-      viewCount.textContent = count.toLocaleString('tr-TR');
+      // Ortak sayaç: Cloudflare Pages Function her açılışta toplamı 1 artırır.
+      viewCount.textContent = '50.000';
+      fetch('/api/views', { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error('Sayaç yanıt vermedi');
+          return response.json();
+        })
+        .then(data => {
+          if (Number.isFinite(data.count)) {
+            viewCount.textContent = data.count.toLocaleString('tr-TR');
+          }
+        })
+        .catch(() => {
+          // Sayaç servisi kurulana kadar ekranda başlangıç değeri görünür.
+        });
     })();
   </script>
 
