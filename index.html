@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button id="entryScreen" class="entry-screen" type="button" aria-label="Siteye gir">
+    <span>click to enter...</span>
+  </button>
   <canvas id="effectsCanvas" aria-hidden="true"></canvas>
 
   <!-- Arka plan videosu -->
@@ -106,6 +109,23 @@
 
   <script>
     (() => {
+      const entryScreen = document.getElementById('entryScreen');
+      const siteAudioForEntry = document.getElementById('siteAudio');
+
+      entryScreen.addEventListener('click', () => {
+        document.body.classList.add('entered');
+        entryScreen.classList.add('entry-screen-hidden');
+        window.setTimeout(() => entryScreen.remove(), 650);
+
+        // A visitor tap is the allowed user gesture for starting audio on iPhone/Safari.
+        if (siteAudioForEntry) {
+          siteAudioForEntry.volume = 0.65;
+          siteAudioForEntry.play().catch(() => {
+            // Some browser/device settings may still prevent autoplay.
+          });
+        }
+      });
+
       const profile = document.querySelector('.profile');
       const opacity = document.getElementById('opacity');
       const blur = document.getElementById('blur');
