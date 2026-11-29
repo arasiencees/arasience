@@ -1,105 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARASIENCE</title>
-    
-    <link rel="stylesheet" href="style.css">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>ARASIENCE</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<video class="background-video" autoplay muted loop playsinline>
+  <!-- Tam ekran arka plan videosu -->
+  <video class="background-video" autoplay muted loop playsinline>
     <source src="assets/background.mp4.MP4" type="video/mp4">
-</video>
+  </video>
 
-    <div class="profile">
-    
-<details class="customize">
-    <summary>⚙</summary>
+  <!-- Profil kartı -->
+  <main class="profile">
 
-    <div class="settings-panel">
+    <!-- Özelleştirme menüsü -->
+    <details class="customize">
+      <summary aria-label="Özelleştirme ayarlarını aç">⚙</summary>
+      <div class="settings-panel">
         <h3>ARASIENCE SETTINGS</h3>
 
-        <label>Profil şeffaflığı</label>
-        <input type="range" id="opacity"
-               min="10" max="90" value="50">
+        <label for="opacity">Profil şeffaflığı</label>
+        <input type="range" id="opacity" min="10" max="90" value="50">
 
-        <label>Arka plan bulanıklığı</label>
-        <input type="range" id="blur"
-               min="0" max="25" value="12">
+        <label for="blur">Arka plan bulanıklığı</label>
+        <input type="range" id="blur" min="0" max="25" value="12">
 
-        <label>Biyografi</label>
-        <textarea id="bioInput"
-        placeholder="Kendinden bahset..."></textarea>
+        <label for="bioInput">Biyografi</label>
+        <textarea id="bioInput" placeholder="Kendinden bahset..."></textarea>
 
-        <button id="saveSettings">Kaydet</button>
-    </div>
-</details>
+        <button type="button" id="saveSettings">Kaydet</button>
+      </div>
+    </details>
 
-    <img src="assets/profil.jpg.JPG"
-         class="avatar"
-         alt="Profil fotoğrafım">
+    <img
+      src="assets/profil.jpg.JPG"
+      class="avatar"
+      alt="ARASIENCE profil fotoğrafı"
+    >
 
     <h1>arasience</h1>
+    <p>Çöplüğüme hoşgeldin ✦</p>
 
-    <p>Ankarayla bozuşuruz ✦</p>
-    
+    <p id="bioText" class="bio">Just a soul lost in my own world.</p>
+
+    <!-- Tek MP3 müzik çalar -->
     <div class="music-player">
-    <p>♫ Now Playing</p>
-
-    <audio controls preload="none">
+      <p>♫ Now Playing</p>
+      <audio controls preload="none">
         <source src="assets/music.mp3.mp3" type="audio/mpeg">
-        Tarayıcınız ses oynatmayı desteklemiyor.
-    </audio>
-</div>
-    
-    <p id="bioText"></p>
-
-    <div class="links">
-    <a href="https://discord.com/users/1385169997848121446" target="_blank">
-        Discord
-    </a>
-</div>
-
-    <div class="views">
-        ◉ Görüntülenme: Yakında
+        Tarayıcın ses oynatmayı desteklemiyor.
+      </audio>
     </div>
 
-</div>
+    <div class="links">
+      <a href="https://discord.com/users/1385169997848121446" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
 
-<script>
-const profile = document.querySelector(".profile");
-const opacity = document.getElementById("opacity");
-const blur = document.getElementById("blur");
-const bioInput = document.getElementById("bioInput");
-const bioText = document.getElementById("bioText");
-const save = document.getElementById("saveSettings");
+    <div class="views">◉ Görüntülenme: Yakında</div>
+  </main>
 
-opacity.addEventListener("input", () => {
-    profile.style.background =
-        `rgba(25, 20, 40, ${opacity.value / 100})`;
-});
+  <script>
+    (() => {
+      const profile = document.querySelector('.profile');
+      const opacity = document.getElementById('opacity');
+      const blur = document.getElementById('blur');
+      const bioInput = document.getElementById('bioInput');
+      const bioText = document.getElementById('bioText');
+      const saveButton = document.getElementById('saveSettings');
 
-blur.addEventListener("input", () => {
-    profile.style.backdropFilter =
-        `blur(${blur.value}px)`;
-});
+      const savedOpacity = localStorage.getItem('arasienceOpacity') || '50';
+      const savedBlur = localStorage.getItem('arasienceBlur') || '12';
+      const savedBio = localStorage.getItem('arasienceBio') || 'Just a soul lost in my own world.';
 
-save.addEventListener("click", () => {
-    bioText.textContent = bioInput.value;
-    localStorage.setItem("arasienceBio", bioInput.value);
-    localStorage.setItem("arasienceOpacity", opacity.value);
-    localStorage.setItem("arasienceBlur", blur.value);
-});
+      function applyAppearance() {
+        profile.style.backgroundColor = `rgba(25, 20, 40, ${Number(opacity.value) / 100})`;
+        profile.style.backdropFilter = `blur(${blur.value}px)`;
+        profile.style.webkitBackdropFilter = `blur(${blur.value}px)`;
+      }
 
-bioText.textContent =
-    localStorage.getItem("arasienceBio") || "";
+      opacity.value = savedOpacity;
+      blur.value = savedBlur;
+      bioInput.value = savedBio;
+      bioText.textContent = savedBio;
+      applyAppearance();
 
-</script>
-    
+      opacity.addEventListener('input', applyAppearance);
+      blur.addEventListener('input', applyAppearance);
+
+      saveButton.addEventListener('click', () => {
+        bioText.textContent = bioInput.value.trim();
+        localStorage.setItem('arasienceBio', bioInput.value.trim());
+        localStorage.setItem('arasienceOpacity', opacity.value);
+        localStorage.setItem('arasienceBlur', blur.value);
+        saveButton.textContent = 'Kaydedildi ✓';
+      });
+    })();
+  </script>
+
 </body>
 </html>
-	

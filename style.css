@@ -1,234 +1,328 @@
+/* ARASIENCE - ana stil dosyası */
+
+:root {
+  color-scheme: dark;
+  --accent: #c4a5ff;
+  --accent-strong: #8b5cf6;
+  --panel: rgba(20, 15, 35, 0.78);
+  --text: #f7f3ff;
+  --muted: #c9bfdc;
+}
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #09090f;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(circle at top, #39205f, #09090f 65%);
-    color: white;
-    font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(110, 70, 170, 0.22), transparent 38%),
+    radial-gradient(circle at 80% 80%, rgba(55, 35, 100, 0.25), transparent 40%),
+    #09090f;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Tam ekran arka plan videosu */
+.background-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  filter: brightness(0.55) saturate(0.85);
+}
+
+/* Videonun üzerinde okunabilirlik katmanı */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 7, 15, 0.62),
+    rgba(18, 10, 32, 0.38) 48%,
+    rgba(5, 5, 12, 0.72)
+  );
 }
 
 .profile {
-    width: 90%;
-    max-width: 420px;
-    padding: 35px;
-    text-align: center;
-    background: rgba(25, 20, 40, 0.9);
-    border: 1px solid #6745a0;
-    border-radius: 25px;
-    box-shadow: 0 0 45px #7040a533;
+  width: min(100%, 430px);
+  min-height: 420px;
+  position: relative;
+  padding: 54px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(196, 165, 255, 0.35);
+  border-radius: 25px;
+  background-color: rgba(25, 20, 40, 0.50);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(139, 92, 246, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: card-appear 700ms ease both;
 }
 
-h1 {
-    font-size: 38px;
-    margin-bottom: 12px;
-    letter-spacing: 2px;
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-p {
-    color: #b9a4df;
-    margin-bottom: 25px;
+.avatar {
+  width: 118px;
+  height: 118px;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(196, 165, 255, 0.9);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.38);
+  margin: 4px 0 18px;
 }
 
+.profile h1 {
+  margin: 0;
+  color: #f5edff;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 22px rgba(196, 165, 255, 0.42);
+}
+
+.profile > p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.profile .bio {
+  max-width: 310px;
+  margin-top: 8px;
+  color: #e6dcf7;
+  font-size: 14px;
+}
+
+/* Müzik alanı */
+.music-player {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid rgba(196, 165, 255, 0.22);
+  border-radius: 15px;
+  background: rgba(10, 8, 18, 0.35);
+}
+
+.music-player p {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.music-player audio {
+  display: block;
+  width: 100%;
+  height: 38px;
+}
+
+/* Sosyal bağlantılar */
 .links {
-    display: grid;
-    gap: 12px;
+  width: 100%;
+  margin-top: 18px;
 }
 
 .links a {
-    padding: 14px;
-    background: #28203b;
-    color: white;
-    text-decoration: none;
-    border-radius: 12px;
-    transition: 0.3s;
+  min-width: 150px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 22px;
+  border: 1px solid rgba(196, 165, 255, 0.55);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(112, 64, 165, 0.38);
+  text-decoration: none;
+  font-weight: 650;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
-.links a:hover {
-    background: #7040a5;
-    transform: translateY(-3px);
-}
-.avatar {
-    width: 110px;
-    height: 110px;
-    border-radius: 30px;
-    object-fit: cover;
-    border: 3px solid #a78bfa;
-    margin-bottom: 20px;
+.links a:hover,
+.links a:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(112, 64, 165, 0.7);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+  outline: none;
 }
 
 .views {
-    margin-top: 25px;
-    color: #b9a4df;
-    font-size: 13px;
+  margin-top: 22px;
+  color: rgba(220, 210, 238, 0.68);
+  font-size: 12px;
 }
 
-/* Hareketli mor arka plan */
-body {
-    background: linear-gradient(
-        -45deg,
-        #080810,
-        #211039,
-        #100b20,
-        #35145c
-    );
-    background-size: 400% 400%;
-    animation: bgMove 12s ease infinite;
-}
-
-/* Arka plan animasyonu */
-@keyframes bgMove {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* Profil kartı */
-.profile {
-    border: 1px solid #9560d8;
-    box-shadow: 0 0 30px #8040c955;
-    backdrop-filter: blur(12px);
-    animation: cardEnter 1s ease;
-}
-
-@keyframes cardEnter {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Sosyal medya butonları */
-.links a {
-    border: 1px solid #55347a;
-}
-
-.links a:hover {
-    box-shadow: 0 0 18px #9b5de5;
-}
-.background-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-}
-
-/* Profil kartını videonun önünde tut */
-.profile {
-    position: relative;
-    z-index: 1;
-}
-
-/* Videonun üzerine karanlık katman */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 3, 15, 0.45);
-    z-index: -1;
-    pointer-events: none;
-}
-body {
-    background: transparent;
-    isolation: isolate;
-}
-
-.background-video {
-    z-index: -1;
-}
-
-body::before {
-    z-index: 0;
-}
-
-.profile {
-    z-index: 1;
-}
-/* ÖZELLEŞTİRME MENÜSÜ */
-
-.profile {
-    position: relative;
-}
-
+/* Sağ üstteki özelleştirme menüsü */
 .customize {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 10;
-    text-align: left;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 20;
+  text-align: left;
 }
 
 .customize summary {
-    cursor: pointer;
-    list-style: none;
-    font-size: 24px;
-    color: #c4a5ff;
-    padding: 8px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  list-style: none;
+  border: 1px solid rgba(196, 165, 255, 0.3);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(15, 10, 25, 0.55);
+  font-size: 22px;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.customize summary::-webkit-details-marker {
+  display: none;
+}
+
+.customize summary:hover {
+  transform: rotate(35deg);
+  background: rgba(112, 64, 165, 0.5);
 }
 
 .settings-panel {
-    width: 250px;
-    padding: 20px;
-    background: rgba(20, 15, 35, 0.92);
-    backdrop-filter: blur(15px);
-    border: 1px solid #8b5cf6;
-    border-radius: 16px;
-    box-shadow: 0 0 25px #8b5cf655;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: min(270px, calc(100vw - 48px));
+  padding: 18px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 16px;
+  background: rgba(20, 15, 35, 0.96);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), 0 0 24px rgba(139, 92, 246, 0.18);
 }
 
 .settings-panel h3 {
-    color: #c4a5ff;
-    margin-bottom: 18px;
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.12em;
 }
 
 .settings-panel label {
-    display: block;
-    color: white;
-    margin: 12px 0 6px;
+  display: block;
+  margin: 13px 0 7px;
+  color: #f4efff;
+  font-size: 13px;
 }
 
-.settings-panel input,
-.settings-panel textarea {
-    width: 100%;
-    accent-color: #a78bfa;
+.settings-panel input[type="range"] {
+  width: 100%;
+  accent-color: #a78bfa;
+  cursor: pointer;
 }
 
 .settings-panel textarea {
-    min-height: 70px;
-    padding: 8px;
-    color: white;
-    background: #211a30;
-    border: 1px solid #6745a0;
-    border-radius: 8px;
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  padding: 9px 10px;
+  border: 1px solid #6745a0;
+  border-radius: 9px;
+  outline: none;
+  color: #fff;
+  background: #211a30;
+  font: inherit;
+  font-size: 13px;
+}
+
+.settings-panel textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
 }
 
 .settings-panel button {
-    width: 100%;
-    margin-top: 15px;
-    padding: 10px;
-    color: white;
-    background: #7040a5;
-    border: 0;
-    border-radius: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #7040a5;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.settings-panel button:hover {
+  background: #8654bd;
+  transform: translateY(-1px);
+}
+
+/* Küçük ekranlar */
+@media (max-width: 480px) {
+  body {
+    padding: 22px 13px;
+  }
+
+  .profile {
+    padding: 58px 20px 25px;
+    border-radius: 21px;
+  }
+
+  .avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .settings-panel {
+    right: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
