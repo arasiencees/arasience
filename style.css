@@ -165,3 +165,70 @@ body::before {
 .profile {
     z-index: 1;
 }
+/* ÖZELLEŞTİRME MENÜSÜ */
+
+.profile {
+    position: relative;
+}
+
+.customize {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    text-align: left;
+}
+
+.customize summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 24px;
+    color: #c4a5ff;
+    padding: 8px;
+}
+
+.settings-panel {
+    width: 250px;
+    padding: 20px;
+    background: rgba(20, 15, 35, 0.92);
+    backdrop-filter: blur(15px);
+    border: 1px solid #8b5cf6;
+    border-radius: 16px;
+    box-shadow: 0 0 25px #8b5cf655;
+}
+
+.settings-panel h3 {
+    color: #c4a5ff;
+    margin-bottom: 18px;
+}
+
+.settings-panel label {
+    display: block;
+    color: white;
+    margin: 12px 0 6px;
+}
+
+.settings-panel input,
+.settings-panel textarea {
+    width: 100%;
+    accent-color: #a78bfa;
+}
+
+.settings-panel textarea {
+    min-height: 70px;
+    padding: 8px;
+    color: white;
+    background: #211a30;
+    border: 1px solid #6745a0;
+    border-radius: 8px;
+}
+
+.settings-panel button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    color: white;
+    background: #7040a5;
+    border: 0;
+    border-radius: 8px;
+}

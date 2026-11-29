@@ -16,6 +16,28 @@
 </video>
 
     <div class="profile">
+    
+<details class="customize">
+    <summary>⚙</summary>
+
+    <div class="settings-panel">
+        <h3>ARASIENCE SETTINGS</h3>
+
+        <label>Profil şeffaflığı</label>
+        <input type="range" id="opacity"
+               min="10" max="90" value="50">
+
+        <label>Arka plan bulanıklığı</label>
+        <input type="range" id="blur"
+               min="0" max="25" value="12">
+
+        <label>Biyografi</label>
+        <textarea id="bioInput"
+        placeholder="Kendinden bahset..."></textarea>
+
+        <button id="saveSettings">Kaydet</button>
+    </div>
+</details>
 
     <img src="assets/profil.jpg.JPG"
          class="avatar"
@@ -24,6 +46,8 @@
     <h1>arasience</h1>
 
     <p>Welcome to my space ✦</p>
+    
+    <p id="bioText"></p>
 
     <div class="links">
     <a href="https://discord.com/users/1385169997848121446" target="_blank">
@@ -36,6 +60,36 @@
     </div>
 
 </div>
+
+<script>
+const profile = document.querySelector(".profile");
+const opacity = document.getElementById("opacity");
+const blur = document.getElementById("blur");
+const bioInput = document.getElementById("bioInput");
+const bioText = document.getElementById("bioText");
+const save = document.getElementById("saveSettings");
+
+opacity.addEventListener("input", () => {
+    profile.style.background =
+        `rgba(25, 20, 40, ${opacity.value / 100})`;
+});
+
+blur.addEventListener("input", () => {
+    profile.style.backdropFilter =
+        `blur(${blur.value}px)`;
+});
+
+save.addEventListener("click", () => {
+    bioText.textContent = bioInput.value;
+    localStorage.setItem("arasienceBio", bioInput.value);
+    localStorage.setItem("arasienceOpacity", opacity.value);
+    localStorage.setItem("arasienceBlur", blur.value);
+});
+
+bioText.textContent =
+    localStorage.getItem("arasienceBio") || "";
+
+</script>
     
 </body>
 </html>
