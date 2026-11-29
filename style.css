@@ -1,0 +1,167 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, #39205f, #09090f 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.profile {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(25, 20, 40, 0.9);
+    border: 1px solid #6745a0;
+    border-radius: 25px;
+    box-shadow: 0 0 45px #7040a533;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+p {
+    color: #b9a4df;
+    margin-bottom: 25px;
+}
+
+.links {
+    display: grid;
+    gap: 12px;
+}
+
+.links a {
+    padding: 14px;
+    background: #28203b;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.links a:hover {
+    background: #7040a5;
+    transform: translateY(-3px);
+}
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 30px;
+    object-fit: cover;
+    border: 3px solid #a78bfa;
+    margin-bottom: 20px;
+}
+
+.views {
+    margin-top: 25px;
+    color: #b9a4df;
+    font-size: 13px;
+}
+
+/* Hareketli mor arka plan */
+body {
+    background: linear-gradient(
+        -45deg,
+        #080810,
+        #211039,
+        #100b20,
+        #35145c
+    );
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+}
+
+/* Arka plan animasyonu */
+@keyframes bgMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Profil kartı */
+.profile {
+    border: 1px solid #9560d8;
+    box-shadow: 0 0 30px #8040c955;
+    backdrop-filter: blur(12px);
+    animation: cardEnter 1s ease;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sosyal medya butonları */
+.links a {
+    border: 1px solid #55347a;
+}
+
+.links a:hover {
+    box-shadow: 0 0 18px #9b5de5;
+}
+.background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Profil kartını videonun önünde tut */
+.profile {
+    position: relative;
+    z-index: 1;
+}
+
+/* Videonun üzerine karanlık katman */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 15, 0.45);
+    z-index: -1;
+    pointer-events: none;
+}
+body {
+    background: transparent;
+    isolation: isolate;
+}
+
+.background-video {
+    z-index: -1;
+}
+
+body::before {
+    z-index: 0;
+}
+
+.profile {
+    z-index: 1;
+}
