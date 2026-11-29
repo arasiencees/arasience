@@ -23,7 +23,7 @@
         <i></i><i></i><i></i><i></i><i></i>
       </span>
     </div>
-    <audio id="siteAudio" controls preload="none">
+    <audio id="siteAudio" autoplay loop preload="auto">
       <source src="assets/music.mp3.mp3" type="audio/mpeg">
       Tarayıcın ses oynatmayı desteklemiyor.
     </audio>
@@ -91,7 +91,6 @@
     </div>
 
     <section class="gallery" aria-label="Fotoğraf galerisi">
-      <h2>MY GALLERY</h2>
       <div class="gallery-grid" id="galleryGrid">
         <div class="gallery-placeholder">＋</div>
         <div class="gallery-placeholder">＋</div>
@@ -184,6 +183,21 @@
       // Müzik çalarken eşitleyici animasyonu
       const audio = document.getElementById('siteAudio');
       const equalizer = document.getElementById('equalizer');
+
+      // Try to start music automatically. Some browsers require a first tap.
+      audio.volume = 0.65;
+      const startMusic = () => {
+        audio.play().then(() => {
+          window.removeEventListener('pointerdown', startMusic);
+          window.removeEventListener('keydown', startMusic);
+        }).catch(() => {
+          // Retry silently on the visitor's first interaction.
+        });
+      };
+      startMusic();
+      window.addEventListener('pointerdown', startMusic, { once: true });
+      window.addEventListener('keydown', startMusic, { once: true });
+
       audio.addEventListener('play', () => equalizer.classList.add('playing'));
       audio.addEventListener('pause', () => equalizer.classList.remove('playing'));
       audio.addEventListener('ended', () => equalizer.classList.remove('playing'));

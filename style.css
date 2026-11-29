@@ -670,3 +670,6 @@ main.profile .gallery-grid > * {
     max-width: calc(100vw - 32px) !important;
   }
 }
+
+/* Ses otomatik başlatma denemesi: oynatıcı arayüzünü gösterme */
+#siteAudio { display: none !important; }
