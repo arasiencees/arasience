@@ -601,3 +601,72 @@ body {
     padding: 38px 18px 25px;
   }
 }
+
+
+/* Kesin mobil merkezleme: viewport merkezini referans al */
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  display: block !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+main.profile {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  float: none !important;
+  clear: both !important;
+  position: relative !important;
+  left: 50% !important;
+  right: auto !important;
+  width: min(430px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  min-width: 0 !important;
+  margin: 24px 0 32px !important;
+  padding: 38px 18px 26px !important;
+  text-align: center !important;
+  transform: translateX(-50%) !important;
+  animation: none !important;
+}
+
+main.profile > * {
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main.profile .gallery {
+  width: 100%;
+  max-width: 100%;
+}
+
+main.profile .gallery-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+main.profile .gallery-grid > * {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  main.profile {
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+}
