@@ -44,6 +44,10 @@
       <label for="blur">Arka plan bulanıklığı</label>
       <input type="range" id="blur" min="0" max="25" value="10">
 
+      <label for="profilePhotoInput">Profil fotoğrafı</label>
+      <input type="file" id="profilePhotoInput" accept="image/*">
+      <button type="button" id="removeProfilePhoto" class="secondary-setting-button">Varsayılan fotoğrafa dön</button>
+
       <label for="bioInput">Biyografi</label>
       <textarea id="bioInput" placeholder="Kendinden bahset..."></textarea>
 
@@ -112,6 +116,10 @@
       const opacity = document.getElementById('opacity');
       const blur = document.getElementById('blur');
       const bioInput = document.getElementById('bioInput');
+      const profilePhotoInput = document.getElementById('profilePhotoInput');
+      const removeProfilePhotoButton = document.getElementById('removeProfilePhoto');
+      const avatar = document.querySelector('.avatar');
+      const defaultAvatarSrc = 'assets/profil.jpg.JPG';
       const bioText = document.getElementById('bioText');
       const saveButton = document.getElementById('saveSettings');
       const viewCount = document.getElementById('viewCount');
@@ -131,6 +139,53 @@
       blur.value = savedBlur;
       bioInput.value = savedBio;
       bioText.textContent = savedBio;
+
+      // Profil fotoğrafı bu tarayıcıda saklanır.
+      const savedProfilePhoto = localStorage.getItem('arasienceProfilePhoto');
+      if (savedProfilePhoto) avatar.src = savedProfilePhoto;
+
+      profilePhotoInput.addEventListener('change', () => {
+        const file = profilePhotoInput.files && profilePhotoInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          alert('Lütfen bir fotoğraf dosyası seç.');
+          profilePhotoInput.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const image = new Image();
+          image.onload = () => {
+            // Fotoğrafı küçülterek tarayıcı depolama sınırını aşma riskini azalt.
+            const canvas = document.createElement('canvas');
+            const maxSide = 512;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            const compressedPhoto = canvas.toDataURL('image/jpeg', 0.82);
+
+            try {
+              localStorage.setItem('arasienceProfilePhoto', compressedPhoto);
+              avatar.src = compressedPhoto;
+            } catch (error) {
+              alert('Fotoğraf kaydedilemedi. Daha küçük bir fotoğraf dene.');
+            }
+          };
+          image.onerror = () => alert('Fotoğraf açılamadı. Başka bir görsel dene.');
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removeProfilePhotoButton.addEventListener('click', () => {
+        localStorage.removeItem('arasienceProfilePhoto');
+        avatar.src = defaultAvatarSrc;
+        profilePhotoInput.value = '';
+      });
+
       applyAppearance();
 
       opacity.addEventListener('input', applyAppearance);

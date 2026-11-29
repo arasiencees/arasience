@@ -738,3 +738,31 @@ body:not(.entered) .music-player {
   .entry-screen span { animation: none; }
   .entry-screen { transition: none; }
 }
+
+
+/* Profil fotoğrafı seçme alanı */
+.settings-panel input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  color: #f4efff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.settings-panel input[type="file"]::file-selector-button {
+  margin: 0 8px 6px 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(125, 91, 165, 0.72);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-panel .secondary-setting-button {
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+}
