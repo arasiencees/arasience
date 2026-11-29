@@ -23,7 +23,7 @@
         <i></i><i></i><i></i><i></i><i></i>
       </span>
     </div>
-    <audio id="siteAudio" autoplay loop preload="auto">
+    <audio id="siteAudio" autoplay loop preload="auto" playsinline>
       <source src="assets/music.mp3.mp3" type="audio/mpeg">
       Tarayıcın ses oynatmayı desteklemiyor.
     </audio>
@@ -184,19 +184,23 @@
       const audio = document.getElementById('siteAudio');
       const equalizer = document.getElementById('equalizer');
 
-      // Try to start music automatically. Some browsers require a first tap.
+      // Tarayıcı izin verirse sayfa açılır açılmaz başlat.
+      // iPhone/Safari sesli otomatik oynatmayı engellerse ilk dokunuşta başlatmayı dene.
       audio.volume = 0.65;
-      const startMusic = () => {
-        audio.play().then(() => {
-          window.removeEventListener('pointerdown', startMusic);
-          window.removeEventListener('keydown', startMusic);
-        }).catch(() => {
-          // Retry silently on the visitor's first interaction.
-        });
+      const tryStartMusic = () => {
+        const attempt = audio.play();
+        if (attempt && typeof attempt.then === 'function') {
+          attempt.then(() => {
+            window.removeEventListener('pointerdown', tryStartMusic);
+            window.removeEventListener('touchstart', tryStartMusic);
+            window.removeEventListener('keydown', tryStartMusic);
+          }).catch(() => {});
+        }
       };
-      startMusic();
-      window.addEventListener('pointerdown', startMusic, { once: true });
-      window.addEventListener('keydown', startMusic, { once: true });
+      tryStartMusic();
+      window.addEventListener('pointerdown', tryStartMusic);
+      window.addEventListener('touchstart', tryStartMusic);
+      window.addEventListener('keydown', tryStartMusic);
 
       audio.addEventListener('play', () => equalizer.classList.add('playing'));
       audio.addEventListener('pause', () => equalizer.classList.remove('playing'));
