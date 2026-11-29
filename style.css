@@ -538,3 +538,66 @@ body::before {
   background: rgba(255, 255, 255, 0.09);
   font-size: 25px;
 }
+
+
+/* Mobil hizalama düzeltmesi */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  display: block;
+  min-height: 100vh;
+  padding: 112px 13px 36px;
+}
+
+.profile {
+  display: flex;
+  width: min(100%, 430px);
+  max-width: 430px;
+  min-width: 0;
+  margin: 28px auto 36px;
+  padding: 42px 20px 28px;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  position: relative;
+  left: auto;
+  right: auto;
+  transform: none;
+}
+
+.profile > * {
+  max-width: 100%;
+}
+
+.gallery {
+  width: 100%;
+}
+
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.gallery-placeholder,
+.gallery-grid img {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 105px 12px 30px;
+  }
+
+  .profile {
+    width: 100%;
+    margin: 24px auto 30px;
+    padding: 38px 18px 25px;
+  }
+}
